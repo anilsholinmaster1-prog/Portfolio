@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anil | Digital Marketer</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <nav>
+    <h2>Anil Thirupathi</h2>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="reveal-text">
+    <span>Digital</span>
+    <span>Marketer</span>
+    <span>🚀</span>
+  </h1>
+  <p>I build viral content & growth strategies</p>
+  <a href="#projects" class="btn">View My Work</a>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section reveal">
+  <h2>About Me</h2>
+  <p>
+    I specialize in social media growth, SEO content, and high-converting campaigns.
+    Passionate about turning ideas into engaging digital experiences.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section reveal">
+  <h2>Skills</h2>
+  <div class="grid">
+    <div>Social Media</div>
+    <div>SEO</div>
+    <div>Content Strategy</div>
+    <div>Copywriting</div>
+    <div>Generative AI</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section reveal">
+  <h2>Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <h3>Instagram Growth Strategy</h3>
+
+      <video class="project-video" controls>
+        <source src="videos/reel.mp4" type="video/mp4">
+      </video>
+
+      <p>
+        Developed 20+ high-engagement reel concepts using hook psychology,
+        trend analysis, and retention strategies.
+      </p>
+
+      <p><strong>Result:</strong> Improved engagement and audience retention.</p>
+    </div>
+
+    <div class="project-card">
+      <h3>YouTube Shorts SEO</h3>
+      <p>
+        Created SEO-optimized titles, descriptions, and hashtags to improve reach.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <h3>Creative Campaign Design</h3>
+      <p>
+        Designed storytelling-driven campaigns focused on audience psychology.
+      </p>
+    </div>
+
+  </div>
+</section>
+<!-- CONTACT -->
+<section id="contact" class="section reveal">
+  <h2>Contact</h2>
+
+  <div class="contact-info">
+    <p><strong>Email:</strong> anilsholinmaster1@gmail.com</p>
+    <p><strong>Phone:</strong> +91 9618547083</p>
+    <p><strong>LinkedIn:</strong> 
+      <a href="https://www.linkedin.com/in/anil-thirupathi-4a23bb1bb/" target="_blank">
+        linkedin.com/in/anil-thirupathi-4a23bb1bb
+      </a>
+    </p>
+  </div>
+</section>
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Anil | Portfolio</p>
+</footer>
+
+<!-- JS -->
+<script>
+
+// SMOOTH SCROLL (BUTTON FIX)
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener("click", function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute("href"));
+    target.scrollIntoView({ behavior: "smooth" });
+  });
+});
+
+// REVEAL ONLY ON SCROLL DOWN
+let lastScroll = 0;
+
+window.addEventListener("scroll", () => {
+  const currentScroll = window.scrollY;
+  const reveals = document.querySelectorAll(".reveal");
+
+  if (currentScroll > lastScroll) {
+    // scrolling down
+    reveals.forEach((el) => {
+      const elementTop = el.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+
+      if (elementTop < windowHeight - 100) {
+        el.classList.add("active");
+      }
+    });
+  }
+
+  lastScroll = currentScroll;
+});
+
+// NAVBAR SHADOW
+window.addEventListener("scroll", () => {
+  const header = document.querySelector("header");
+  header.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+// PARALLAX HERO
+window.addEventListener("scroll", () => {
+  const hero = document.querySelector(".hero");
+  hero.style.transform = `translateY(${window.scrollY * 0.2}px)`;
+});
+
+</script>
+
+</body>
+</html>
